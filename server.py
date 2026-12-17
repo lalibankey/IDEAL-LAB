@@ -22,7 +22,7 @@ import subprocess
 import shutil
 
 BASE_DIR = Path(__file__).resolve().parent
-STATIC_DIR = BASE_DIR / "static"
+STATIC_DIR = BASE_DIR 
 DATA_DIR = BASE_DIR / "data"
 CERTS_DIR = BASE_DIR / "certs"
 DB_PATH = DATA_DIR / "biomed_waste.db"
