@@ -1,0 +1,1759 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Smart Medical Waste Segregation and Management System</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <!-- Top Compliance & Role Utility Strip -->
+  <div class="top-utility-bar">
+    <div class="container utility-inner">
+      <div class="utility-left">
+        <span class="pulse-dot"></span>
+        <span>BMW Rules 2016 &amp; CPCB Traceability Compliant Platform</span>
+      </div>
+      <div class="utility-right">
+        <span class="role-label" id="sessionStatusLabel">Role Portals:</span>
+        <div class="role-switcher" id="roleSwitcher" role="group" aria-label="Role Portals">
+          <button type="button" class="role-btn" data-role-portal="hospital">Hospital Staff</button>
+          <button type="button" class="role-btn" data-role-portal="staff">Collection Staff</button>
+          <button type="button" class="role-btn" data-role-portal="admin">System Admin</button>
+        </div>
+        <button type="button" class="role-logout-btn" id="headerLogoutBtn" hidden>Logout</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Sticky Navigation Bar -->
+  <header class="navbar" id="navbar">
+    <div class="container nav-inner">
+      <a href="#home" class="brand" data-nav="home">
+        <div class="brand-logo" aria-hidden="true">
+          <svg viewBox="0 0 40 40" width="38" height="38" fill="none">
+            <rect width="40" height="40" rx="10" fill="url(#brandGrad)" />
+            <path d="M20 9v22M9 20h22" stroke="#ffffff" stroke-width="3.2" stroke-linecap="round" />
+            <circle cx="20" cy="20" r="12.5" stroke="#A7F3D0" stroke-width="1.6" stroke-dasharray="4 3" />
+            <defs>
+              <linearGradient id="brandGrad" x1="0" y1="0" x2="40" y2="40" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#0B4F8A" />
+                <stop offset="1" stop-color="#059669" />
+              </linearGradient>
+            </defs>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <span class="brand-title">Smart Medical Waste</span>
+          <span class="brand-subtitle">Segregation &amp; Management System</span>
+        </div>
+      </a>
+
+      <button class="nav-toggle" id="navToggle" aria-label="Toggle Navigation" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+
+      <nav class="nav-links" id="navLinks">
+        <button type="button" class="nav-link active" data-nav="home">Home</button>
+        <button type="button" class="nav-link" data-nav="dashboard">Dashboard</button>
+        <button type="button" class="nav-link" data-nav="hospitals">Hospital Registration</button>
+        <button type="button" class="nav-link" data-nav="tracking">Waste Tracking</button>
+        <button type="button" class="nav-link" data-nav="requests">Collection Request</button>
+        <button type="button" class="nav-link" data-nav="segregation">Waste Segregation</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="main-content">
+    <!-- ==================== VIEW 0: LANDING PAGE ==================== -->
+    <section id="view-home" class="view active">
+      <div class="hero-section">
+        <div class="container hero-grid">
+          <div class="hero-copy">
+            <div class="hero-badge">
+              <span class="badge-icon">🛡️</span>
+              End-to-End Biomedical Waste Intelligence
+            </div>
+            <h1>Smart Medical Waste Segregation and Management System</h1>
+            <p class="hero-tagline">
+              An end-to-end platform for safe, traceable, and compliant biomedical waste management — connecting hospitals, collection vehicles, and treatment facilities under one intelligent system.
+            </p>
+            <div class="hero-actions">
+              <button type="button" class="btn btn-primary btn-lg" data-nav="dashboard">
+                Open Operations Dashboard
+              </button>
+              <button type="button" class="btn btn-secondary btn-lg" data-nav="requests">
+                Request Waste Collection
+              </button>
+              <button type="button" class="btn btn-outline-green btn-lg" data-nav="segregation">
+                BMW Segregation Rules
+              </button>
+            </div>
+            <div class="hero-trust-row">
+              <div class="trust-item">
+                <strong id="heroHospCount">--</strong>
+                <span>Registered Hospitals</span>
+              </div>
+              <div class="trust-divider"></div>
+              <div class="trust-item">
+                <strong id="heroWasteKg">-- kg</strong>
+                <span>Traceable Waste</span>
+              </div>
+              <div class="trust-divider"></div>
+              <div class="trust-item">
+                <strong>98.6%</strong>
+                <span>BMW Compliance</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="hero-illustration-card">
+            <div id="heroIllustrationMount"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- End-to-End Lifecycle Section -->
+      <section class="section-band bg-white">
+        <div class="container">
+          <div class="section-header centered">
+            <span class="section-eyebrow">Connected Ecosystem</span>
+            <h2>How Our Intelligent Bio-Waste Chain Works</h2>
+            <p>Seamless digital chain-of-custody from hospital ward segregation to certified CBWTF disposal.</p>
+          </div>
+          <div class="lifecycle-grid">
+            <article class="lifecycle-card" data-nav="segregation">
+              <div class="step-num">01</div>
+              <div class="lifecycle-icon icon-blue" id="lcIcon1"></div>
+              <h3>Color-Coded Segregation</h3>
+              <p>Point-of-generation sorting into Yellow, Red, White (Translucent), and Blue bins per Indian BMW Rules 2016.</p>
+              <span class="card-cta">Explore Segregation Guide →</span>
+            </article>
+            <article class="lifecycle-card" data-nav="hospitals">
+              <div class="step-num">02</div>
+              <div class="lifecycle-icon icon-green" id="lcIcon2"></div>
+              <h3>Hospital Onboarding</h3>
+              <p>Verified clinical establishment registry with auto-generated Hospital IDs and regulatory authorization records.</p>
+              <span class="card-cta">Manage Hospitals →</span>
+            </article>
+            <article class="lifecycle-card" data-nav="requests">
+              <div class="step-num">03</div>
+              <div class="lifecycle-icon icon-blue" id="lcIcon3"></div>
+              <h3>Smart Pickup Dispatch</h3>
+              <p>On-demand hospital collection requests with admin vehicle assignment and authorized staff status updates.</p>
+              <span class="card-cta">Submit Collection Request →</span>
+            </article>
+            <article class="lifecycle-card" data-nav="tracking">
+              <div class="step-num">04</div>
+              <div class="lifecycle-icon icon-green" id="lcIcon4"></div>
+              <h3>Live GPS &amp; Treatment</h3>
+              <p>Real-time vehicle tracking from hospital dock to treatment facility with a 6-stage visual manifest timeline.</p>
+              <span class="card-cta">Track Shipments →</span>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Visual Healthcare Showcase Band -->
+      <section class="section-band">
+        <div class="container">
+          <div class="showcase-panel">
+            <div class="showcase-illustration" id="facilityIllustrationMount"></div>
+            <div class="showcase-content">
+              <span class="section-eyebrow">Regulatory Assurance</span>
+              <h2>Zero Blind Spots from Bedside to Treatment Facility</h2>
+              <p>Every kilogram of infectious, sharps, plastic, and glassware waste is barcoded, GPS-monitored, and verified across six auditable milestones before final treatment certification.</p>
+              <ul class="feature-checklist">
+                <li>Automated Hospital IDs, Request IDs &amp; Tracking Manifests</li>
+                <li>Role-based controls for Hospital Staff, Collection Drivers &amp; Admins</li>
+                <li>Interactive CBWTF route map &amp; 6-step chain-of-custody timeline</li>
+                <li>Built-in Indian Biomedical Waste Management Rules reference</li>
+              </ul>
+              <div class="showcase-btns">
+                <button type="button" class="btn btn-primary" data-nav="tracking">Launch Live Tracker</button>
+                <button type="button" class="btn btn-ghost" data-nav="hospitals">Register a Hospital</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </section>
+
+    <!-- ==================== VIEW 1: OPERATIONS DASHBOARD ==================== -->
+    <section id="view-dashboard" class="view">
+      <div class="container page-shell">
+        <div class="page-header">
+          <div>
+            <span class="module-tag">Operations &amp; Compliance Overview</span>
+            <h2>Biomedical Waste Management Dashboard</h2>
+            <p>Live summary of registered hospitals, waste volume by BMW category, transit pipeline, and manifest compliance.</p>
+          </div>
+          <div class="page-actions">
+            <button type="button" class="btn btn-outline" id="refreshDashboardBtn">↻ Refresh Data</button>
+            <button type="button" class="btn btn-primary" data-nav="requests">+ New Collection Request</button>
+          </div>
+        </div>
+
+        <!-- KPI Cards -->
+        <div class="kpi-grid" id="dashboardKpis"></div>
+
+        <!-- Charts Grid -->
+        <div class="dashboard-charts-grid">
+          <div class="card chart-card">
+            <div class="card-header">
+              <div>
+                <h3>Waste Distribution by BMW Category</h3>
+                <p class="card-sub">Total tracked volume (kg) across 4 color-coded streams</p>
+              </div>
+              <span class="pill pill-blue">Live DB</span>
+            </div>
+            <div class="chart-body" id="categoryDonutMount"></div>
+          </div>
+
+          <div class="card chart-card">
+            <div class="card-header">
+              <div>
+                <h3>7-Day Collection &amp; Treatment Volume</h3>
+                <p class="card-sub">Daily biomedical waste processed (kg) by category</p>
+              </div>
+              <span class="pill pill-green">Weekly Trend</span>
+            </div>
+            <div class="chart-body" id="weeklyBarMount"></div>
+          </div>
+        </div>
+
+        <!-- Pipeline & Recent Manifests -->
+        <div class="dashboard-bottom-grid">
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h3>6-Stage Custody Pipeline</h3>
+                <p class="card-sub">Current distribution of consignments across treatment stages</p>
+              </div>
+            </div>
+            <div id="statusPipelineMount" class="pipeline-list"></div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h3>Recent Waste Manifests</h3>
+                <p class="card-sub">Latest tracked hospital pickups and facility handoffs</p>
+              </div>
+              <button type="button" class="btn btn-sm btn-ghost" data-nav="tracking">View All →</button>
+            </div>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Tracking ID</th>
+                    <th>Hospital</th>
+                    <th>Category</th>
+                    <th>Qty</th>
+                    <th>Status</th>
+                    <th>Action</th>
+                  </tr>
+                </thead>
+                <tbody id="dashboardRecentBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 2: MODULE 1 - HOSPITAL REGISTRATION ==================== -->
+    <section id="view-hospitals" class="view">
+      <div class="container page-shell">
+        <div class="page-header">
+          <div>
+            <span class="module-tag">Module 1 · Facility Registry</span>
+            <h2>Hospital Registration &amp; Directory</h2>
+            <p>Onboard healthcare facilities with auto-generated Hospital IDs. Edit and delete actions are restricted to System Administrators.</p>
+          </div>
+          <div class="role-notice" id="hospitalRoleNotice"></div>
+        </div>
+
+        <div class="two-col-layout">
+          <!-- Registration Form -->
+          <div class="card form-card">
+            <div class="card-header">
+              <div>
+                <h3>Register New Hospital</h3>
+                <p class="card-sub">All fields are validated before saving to the database</p>
+              </div>
+              <span class="auto-id-chip" id="nextHospitalIdPreview">ID: HSP-2026-XXXX</span>
+            </div>
+            <form id="hospitalForm" novalidate>
+              <div class="form-grid">
+                <div class="form-group full">
+                  <label for="hospIdDisplay">Hospital ID (Auto-Generated)</label>
+                  <input type="text" id="hospIdDisplay" readonly class="readonly-input" value="Auto-generated on submit" />
+                </div>
+
+                <div class="form-group full">
+                  <label for="hospName">Hospital Name <span class="req">*</span></label>
+                  <input type="text" id="hospName" name="name" placeholder="e.g., Fortis Memorial Research Institute" required />
+                  <small class="field-error" data-error-for="name"></small>
+                </div>
+
+                <div class="form-group full">
+                  <label for="hospAddress">Hospital Address <span class="req">*</span></label>
+                  <textarea id="hospAddress" name="address" rows="2" placeholder="Street, Sector / Locality, Landmark" required></textarea>
+                  <small class="field-error" data-error-for="address"></small>
+                </div>
+
+                <div class="form-group">
+                  <label for="hospCity">City <span class="req">*</span></label>
+                  <input type="text" id="hospCity" name="city" placeholder="e.g., Gurugram" required />
+                  <small class="field-error" data-error-for="city"></small>
+                </div>
+
+                <div class="form-group">
+                  <label for="hospState">State <span class="req">*</span></label>
+                  <select id="hospState" name="state" required>
+                    <option value="">Select State / UT</option>
+                    <option>Andhra Pradesh</option>
+                    <option>Bihar</option>
+                    <option>Chandigarh</option>
+                    <option>Delhi</option>
+                    <option>Gujarat</option>
+                    <option>Haryana</option>
+                    <option>Karnataka</option>
+                    <option>Kerala</option>
+                    <option>Madhya Pradesh</option>
+                    <option>Maharashtra</option>
+                    <option>Odisha</option>
+                    <option>Punjab</option>
+                    <option>Rajasthan</option>
+                    <option>Tamil Nadu</option>
+                    <option>Telangana</option>
+                    <option>Uttar Pradesh</option>
+                    <option>West Bengal</option>
+                  </select>
+                  <small class="field-error" data-error-for="state"></small>
+                </div>
+
+                <div class="form-group">
+                  <label for="hospContact">Contact Person <span class="req">*</span></label>
+                  <input type="text" id="hospContact" name="contact_person" placeholder="Nodal Officer Name" required />
+                  <small class="field-error" data-error-for="contact_person"></small>
+                </div>
+
+                <div class="form-group">
+                  <label for="hospPhone">Phone Number <span class="req">*</span></label>
+                  <input type="tel" id="hospPhone" name="phone" placeholder="+91-9811001122" required />
+                  <small class="field-error" data-error-for="phone"></small>
+                </div>
+
+                <div class="form-group">
+                  <label for="hospEmail">Email Address <span class="req">*</span></label>
+                  <input type="email" id="hospEmail" name="email" placeholder="nodal@hospital.org" required />
+                  <small class="field-error" data-error-for="email"></small>
+                </div>
+
+                <div class="form-group">
+                  <label for="hospRegNo">Hospital Registration Number <span class="req">*</span></label>
+                  <input type="text" id="hospRegNo" name="registration_number" placeholder="e.g., BMW/HR/2026/7712" required />
+                  <small class="field-error" data-error-for="registration_number"></small>
+                </div>
+
+                <div class="form-group full">
+                  <label for="hospPassword">Hospital Portal Password <span class="req">*</span></label>
+                  <input type="password" id="hospPassword" name="password" placeholder="Minimum 6 characters (used for Hospital Staff login)" minlength="6" required />
+                  <small class="field-error" data-error-for="password"></small>
+                </div>
+              </div>
+
+              <div class="form-actions">
+                <button type="reset" class="btn btn-ghost" id="hospitalResetBtn">Clear Form</button>
+                <button type="submit" class="btn btn-primary">Register Hospital</button>
+              </div>
+            </form>
+          </div>
+
+          <!-- Registered Hospitals Table -->
+          <div class="card">
+            <div class="card-header wrap-header">
+              <div>
+                <h3>Registered Hospitals (<span id="hospitalCountBadge">0</span>)</h3>
+                <p class="card-sub">Verified facilities linked to biomedical collection network</p>
+              </div>
+              <div class="search-box">
+                <input type="search" id="hospitalSearchInput" placeholder="Search by name, ID, city, reg no..." />
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Hospital ID</th>
+                    <th>Facility &amp; Reg. No</th>
+                    <th>Location</th>
+                    <th>Contact</th>
+                    <th>Admin Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="hospitalsTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 3: MODULE 2 - WASTE TRACKING ==================== -->
+    <section id="view-tracking" class="view">
+      <div class="container page-shell">
+        <div class="page-header">
+          <div>
+            <span class="module-tag">Module 2 · Real-Time Chain of Custody</span>
+            <h2>Real-Time Biomedical Waste Tracking</h2>
+            <p>Monitor live GPS vehicle telemetry, driver assignment, and 6-stage waste movement from hospital pickup to treatment completion.</p>
+          </div>
+          <div class="tracking-filters">
+            <input type="search" id="trackingSearchInput" placeholder="Filter Tracking ID or Hospital..." />
+            <select id="trackingStatusFilter">
+              <option value="">All 6 Statuses</option>
+              <option>Awaiting Collection</option>
+              <option>Collection Assigned</option>
+              <option>Picked Up</option>
+              <option>In Transit</option>
+              <option>Received at Treatment Facility</option>
+              <option>Treatment Completed</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="tracking-layout">
+          <!-- Left: Consignments List -->
+          <div class="card tracking-list-card">
+            <div class="card-header">
+              <h3>Active Manifests (<span id="trackingCountBadge">0</span>)</h3>
+              <span class="pill pill-green">Live GPS</span>
+            </div>
+            <div id="trackingConsignmentList" class="consignment-list"></div>
+          </div>
+
+          <!-- Right: Interactive GPS Map + Visual Timeline + Telemetry -->
+          <div class="tracking-detail-col">
+            <!-- Telemetry Header Card -->
+            <div class="card" id="trackingSummaryCard">
+              <div class="telemetry-header">
+                <div>
+                  <span class="tracking-id-hero" id="trkIdDisplay">--</span>
+                  <h3 id="trkHospitalDisplay">Select a waste consignment</h3>
+                  <p class="card-sub" id="trkFacilityDisplay">--</p>
+                </div>
+                <div class="telemetry-badges">
+                  <span id="trkCategoryBadge" class="cat-badge">--</span>
+                  <span id="trkStatusBadge" class="status-pill">--</span>
+                </div>
+              </div>
+
+              <div class="telemetry-meta-grid">
+                <div class="meta-tile">
+                  <span class="meta-label">Waste Quantity</span>
+                  <strong id="trkQtyDisplay">--</strong>
+                </div>
+                <div class="meta-tile">
+                  <span class="meta-label">Collection Date</span>
+                  <strong id="trkDateDisplay">--</strong>
+                </div>
+                <div class="meta-tile">
+                  <span class="meta-label">Vehicle ID</span>
+                  <strong id="trkVehicleDisplay">--</strong>
+                </div>
+                <div class="meta-tile">
+                  <span class="meta-label">Driver Info</span>
+                  <strong id="trkDriverDisplay">--</strong>
+                </div>
+              </div>
+
+              <!-- 6-Stage Visual Tracking Timeline -->
+              <div class="timeline-section">
+                <div class="timeline-title-row">
+                  <h4>6-Stage Movement Timeline</h4>
+                  <span id="trkStaffQuickAction"></span>
+                </div>
+                <div class="stepper-timeline" id="trackingStepper"></div>
+              </div>
+            </div>
+
+            <!-- Interactive GPS Map + Audit Log -->
+            <div class="tracking-bottom-split">
+              <div class="card map-card">
+                <div class="card-header">
+                  <div>
+                    <h3>Interactive GPS Route Map</h3>
+                    <p class="card-sub" id="trkLocationLabel">Hospital Origin → Vehicle Beacon → CBWTF</p>
+                  </div>
+                  <div class="map-controls">
+                    <a id="trkGoogleMapsLink" class="btn btn-xs btn-outline" href="https://www.google.com/maps" target="_blank" rel="noopener noreferrer">Google Maps ↗</a>
+                    <button type="button" class="btn btn-xs btn-ghost" id="mapZoomIn">+</button>
+                    <button type="button" class="btn btn-xs btn-ghost" id="mapZoomOut">−</button>
+                    <button type="button" class="btn btn-xs btn-ghost" id="mapReset">Reset</button>
+                  </div>
+                </div>
+                <div id="interactiveMapMount" class="interactive-map-container"></div>
+                <div class="map-footer-bar">
+                  <span id="trkCoordsDisplay">GPS: --, --</span>
+                  <span class="map-legend">
+                    <i class="dot-origin"></i> Hospital
+                    <i class="dot-vehicle"></i> Vehicle
+                    <i class="dot-dest"></i> Treatment Facility
+                  </span>
+                </div>
+              </div>
+
+              <div class="card">
+                <div class="card-header">
+                  <div>
+                    <h3>Chain-of-Custody Audit Log</h3>
+                    <p class="card-sub">Timestamped scan &amp; GPS events</p>
+                  </div>
+                </div>
+                <div id="trackingEventLog" class="audit-log"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 4: MODULE 3 - COLLECTION REQUEST ==================== -->
+    <section id="view-requests" class="view">
+      <div class="container page-shell">
+        <div class="page-header">
+          <div>
+            <span class="module-tag">Module 3 · Pickup Dispatch</span>
+            <h2>Biomedical Waste Collection Requests</h2>
+            <p>Submit hospital pickup requests, assign vehicles (Admin), and update live pickup &amp; transit status (Authorized Collection Staff).</p>
+          </div>
+          <div class="role-notice" id="requestRoleNotice"></div>
+        </div>
+
+        <div class="two-col-layout">
+          <!-- Collection Request Form -->
+          <div class="card form-card">
+            <div class="card-header">
+              <div>
+                <h3>Request Waste Collection</h3>
+                <p class="card-sub">Generates unique Request ID &amp; linked Tracking ID</p>
+              </div>
+            </div>
+            <form id="requestForm" novalidate>
+              <div class="form-grid">
+                <div class="form-group full">
+                  <label for="reqHospitalSelect">Hospital Name <span class="req">*</span></label>
+                  <select id="reqHospitalSelect" name="hospital_name" required></select>
+                  <small class="field-error" data-error-for="hospital_name"></small>
+                </div>
+
+                <div class="form-group">
+                  <label for="reqCategory">Waste Category <span class="req">*</span></label>
+                  <select id="reqCategory" name="waste_category" required>
+                    <option value="">Select Category</option>
+                    <option value="Yellow">Yellow (Infectious / Anatomical)</option>
+                    <option value="Red">Red (Contaminated Recyclables)</option>
+                    <option value="White (Translucent)">White (Translucent) (Sharps)</option>
+                    <option value="Blue">Blue (Glassware &amp; Implants)</option>
+                  </select>
+                  <small class="field-error" data-error-for="waste_category"></small>
+                </div>
+
+                <div class="form-group">
+                  <label for="reqQuantity">Waste Quantity (kg) <span class="req">*</span></label>
+                  <input type="number" id="reqQuantity" name="quantity_kg" step="0.1" min="0.5" max="10000" placeholder="e.g., 45.5" required />
+                  <small class="field-error" data-error-for="quantity_kg"></small>
+                </div>
+
+                <div class="form-group full">
+                  <label for="reqAddress">Pickup Address <span class="req">*</span></label>
+                  <textarea id="reqAddress" name="pickup_address" rows="2" placeholder="Building / Gate / Bio-Waste Dock Address" required></textarea>
+                  <small class="field-error" data-error-for="pickup_address"></small>
+                </div>
+
+                <div class="form-group">
+                  <label for="reqDate">Preferred Pickup Date <span class="req">*</span></label>
+                  <input type="date" id="reqDate" name="preferred_date" required />
+                  <small class="field-error" data-error-for="preferred_date"></small>
+                </div>
+
+                <div class="form-group">
+                  <label for="reqContact">Contact Person <span class="req">*</span></label>
+                  <input type="text" id="reqContact" name="contact_person" placeholder="Ward / Nodal Officer" required />
+                  <small class="field-error" data-error-for="contact_person"></small>
+                </div>
+
+                <div class="form-group full">
+                  <label for="reqInstructions">Additional Instructions</label>
+                  <textarea id="reqInstructions" name="instructions" rows="2" placeholder="Gate timings, containment notes, refrigerated van required..."></textarea>
+                </div>
+              </div>
+
+              <div class="form-actions">
+                <button type="reset" class="btn btn-ghost">Reset</button>
+                <button type="submit" class="btn btn-secondary">Submit Collection Request</button>
+              </div>
+            </form>
+          </div>
+
+          <!-- Requests Queue -->
+          <div class="card">
+            <div class="card-header wrap-header">
+              <div>
+                <h3>Collection Requests Queue</h3>
+                <p class="card-sub">Switch between pending operations and completed pickups</p>
+              </div>
+              <div class="tab-pills" id="requestFilterTabs">
+                <button type="button" class="tab-pill active" data-filter="all">All</button>
+                <button type="button" class="tab-pill" data-filter="pending">Pending</button>
+                <button type="button" class="tab-pill" data-filter="completed">Completed</button>
+              </div>
+            </div>
+            <div id="requestsListMount" class="requests-cards-list"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 5: MODULE 4 - WASTE SEGREGATION ==================== -->
+    <section id="view-segregation" class="view">
+      <div class="container page-shell">
+        <div class="page-header">
+          <div>
+            <span class="module-tag">Module 4 · Indian BMW Management Rules</span>
+            <h2>Biomedical Waste Segregation Guide</h2>
+            <p>Standardized 4-category color-coded segregation framework under the Bio-Medical Waste Management Rules, 2016 (MoEFCC, India).</p>
+          </div>
+        </div>
+
+        <!-- Smart Waste Item Lookup -->
+        <div class="card lookup-banner">
+          <div class="lookup-copy">
+            <h3>Smart Waste Item Lookup</h3>
+            <p>Unsure which bin an item belongs in? Search any biomedical item (e.g., <em>syringe, IV set, scalpel, vial, cotton swab, expired medicine</em>).</p>
+          </div>
+          <div class="lookup-input-wrap">
+            <input type="search" id="segregationLookupInput" placeholder="Type waste item (e.g., needle, gloves, blood bag, glass ampoule)..." />
+            <div id="segregationLookupResult" class="lookup-result-box"></div>
+          </div>
+        </div>
+
+        <!-- Four Mandatory BMW Categories -->
+        <div class="segregation-grid" id="segregationCardsGrid"></div>
+
+        <!-- Compliance Mandate Strip -->
+        <div class="card compliance-strip">
+          <h3>Mandatory Handling &amp; Storage Rules (BMW Rules 2016)</h3>
+          <div class="compliance-rules-grid">
+            <div class="rule-box">
+              <strong>48-Hour Storage Cap</strong>
+              <p>Untreated human anatomical, soiled, and biotechnology waste must not be stored beyond 48 hours without CPCB notification.</p>
+            </div>
+            <div class="rule-box">
+              <strong>Non-Chlorinated Bags</strong>
+              <p>All Yellow and Red bags must be non-chlorinated plastic bags to prevent dioxin and furan emissions during treatment.</p>
+            </div>
+            <div class="rule-box">
+              <strong>Barcode &amp; GPS Tracking</strong>
+              <p>Every segregated bag and sharps container must carry a barcoded label before handoff to the authorized CBWTF vehicle.</p>
+            </div>
+            <div class="rule-box">
+              <strong>Pre-Treatment at Source</strong>
+              <p>Microbiological, laboratory cultures, and blood bags must be pre-treated by autoclaving or chemical disinfection on-site.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== LOGIN VIEW 1: HOSPITAL STAFF ==================== -->
+    <section id="view-login-hospital" class="view">
+      <div class="container page-shell login-shell">
+        <div class="login-grid">
+          <div class="card login-card">
+            <span class="module-tag">Hospital Staff Authentication</span>
+            <h2>Hospital Staff Portal Login</h2>
+            <p class="card-sub">Sign in with your registered Hospital ID, nodal email, and password to manage segregation logs and pickup requests.</p>
+
+            <form id="hospitalLoginForm" class="login-form" novalidate>
+              <div class="form-group">
+                <label for="loginHospId">Hospital ID <span class="req">*</span></label>
+                <input type="text" id="loginHospId" placeholder="e.g., HSP-2026-0001" required />
+              </div>
+              <div class="form-group">
+                <label for="loginHospEmail">Email Address <span class="req">*</span></label>
+                <input type="email" id="loginHospEmail" placeholder="bmw.nodal@aiimsdelhi.edu.in" required />
+              </div>
+              <div class="form-group">
+                <label for="loginHospPassword">Password <span class="req">*</span></label>
+                <input type="password" id="loginHospPassword" placeholder="Enter password" required />
+              </div>
+              <div class="auth-error-banner" id="loginHospError" hidden></div>
+              <div class="form-actions" style="border-top:none;padding-top:4px;">
+                <button type="button" class="btn btn-ghost" data-nav="home">Back to Home</button>
+                <button type="submit" class="btn btn-primary">Sign In to Hospital Dashboard</button>
+              </div>
+            </form>
+          </div>
+
+          <div class="card demo-card">
+            <span class="pill pill-blue">Demo Account for Testing</span>
+            <h3>Hospital Staff Test Credentials</h3>
+            <p class="card-sub">Use this approved hospital demo account to test Hospital Profile, Waste Segregation, Collection Request, Tracking, and History.</p>
+            <div class="demo-creds-box">
+              <div><strong>Hospital ID:</strong> <code>HSP-2026-0001</code></div>
+              <div><strong>Email:</strong> <code>bmw.nodal@aiimsdelhi.edu.in</code></div>
+              <div><strong>Password:</strong> <code>Hospital@123</code></div>
+            </div>
+            <button type="button" class="btn btn-outline btn-sm" id="fillDemoHospitalBtn">Fill Demo Credentials</button>
+            <hr class="demo-divider" />
+            <p class="card-sub">Other seeded approved hospitals (<code>HSP-2026-0002</code> to <code>0005</code>) also use password <code>Hospital@123</code> with their registered email.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== LOGIN VIEW 2: COLLECTION STAFF ==================== -->
+    <section id="view-login-staff" class="view">
+      <div class="container page-shell login-shell">
+        <div class="login-grid">
+          <div class="card login-card">
+            <span class="module-tag">Collection Fleet Authentication</span>
+            <h2>Collection Staff Portal Login</h2>
+            <p class="card-sub">Authorized biomedical waste collection drivers and field staff sign in here to manage pickups, GPS telemetry, and delivery proofs.</p>
+
+            <form id="staffLoginForm" class="login-form" novalidate>
+              <div class="form-group">
+                <label for="loginStaffId">Staff ID <span class="req">*</span></label>
+                <input type="text" id="loginStaffId" placeholder="e.g., STF-2026-0001" required />
+              </div>
+              <div class="form-group">
+                <label for="loginStaffEmail">Email Address <span class="req">*</span></label>
+                <input type="email" id="loginStaffEmail" placeholder="rajesh.staff@biowaste.in" required />
+              </div>
+              <div class="form-group">
+                <label for="loginStaffPassword">Password <span class="req">*</span></label>
+                <input type="password" id="loginStaffPassword" placeholder="Enter password" required />
+              </div>
+              <div class="auth-error-banner" id="loginStaffError" hidden></div>
+              <div class="form-actions" style="border-top:none;padding-top:4px;">
+                <button type="button" class="btn btn-ghost" data-nav="home">Back to Home</button>
+                <button type="submit" class="btn btn-secondary">Sign In to Collection Dashboard</button>
+              </div>
+            </form>
+          </div>
+
+          <div class="card demo-card">
+            <span class="pill pill-green">Demo Account for Testing</span>
+            <h3>Collection Staff Test Credentials</h3>
+            <p class="card-sub">Use this demo account to inspect assigned hospital pickups, update transit stages, push GPS coordinates, and upload treatment delivery proof.</p>
+            <div class="demo-creds-box">
+              <div><strong>Staff ID:</strong> <code>STF-2026-0001</code></div>
+              <div><strong>Email:</strong> <code>rajesh.staff@biowaste.in</code></div>
+              <div><strong>Password:</strong> <code>Staff@123</code></div>
+            </div>
+            <button type="button" class="btn btn-outline-green btn-sm" id="fillDemoStaffBtn">Fill Demo Credentials</button>
+            <hr class="demo-divider" />
+            <p class="card-sub">Additional demo staff: <code>STF-2026-0002</code> (<code>suresh.staff@biowaste.in</code> / <code>Staff@123</code>).</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== LOGIN VIEW 3: SYSTEM ADMIN ==================== -->
+    <section id="view-login-admin" class="view">
+      <div class="container page-shell login-shell">
+        <div class="login-grid">
+          <div class="card login-card">
+            <span class="module-tag">Restricted Administrative Access</span>
+            <h2>System Admin Secure Login</h2>
+            <p class="card-sub">Central CPCB/BMW compliance administrators sign in to review hospitals, manage collection staff &amp; fleet, assign pickups, and oversee treatment facilities.</p>
+
+            <form id="adminLoginForm" class="login-form" novalidate>
+              <div class="form-group">
+                <label for="loginAdminId">Admin ID <span class="req">*</span></label>
+                <input type="text" id="loginAdminId" placeholder="e.g., ADM-2026-0001" required />
+              </div>
+              <div class="form-group">
+                <label for="loginAdminEmail">Email Address <span class="req">*</span></label>
+                <input type="email" id="loginAdminEmail" placeholder="admin@biowaste.gov.in" required />
+              </div>
+              <div class="form-group">
+                <label for="loginAdminPassword">Password <span class="req">*</span></label>
+                <input type="password" id="loginAdminPassword" placeholder="Enter password" required />
+              </div>
+              <div class="auth-error-banner" id="loginAdminError" hidden></div>
+              <div class="form-actions" style="border-top:none;padding-top:4px;">
+                <button type="button" class="btn btn-ghost" data-nav="home">Back to Home</button>
+                <button type="submit" class="btn btn-primary">Sign In to Admin Console</button>
+              </div>
+            </form>
+          </div>
+
+          <div class="card demo-card">
+            <span class="pill pill-blue">Demo Account for Testing</span>
+            <h3>System Admin Test Credentials</h3>
+            <p class="card-sub">Use this demo admin account to approve hospitals, create staff accounts, approve &amp; assign collection requests, manage vehicles/CBWTFs, and export reports.</p>
+            <div class="demo-creds-box">
+              <div><strong>Admin ID:</strong> <code>ADM-2026-0001</code></div>
+              <div><strong>Email:</strong> <code>admin@biowaste.gov.in</code></div>
+              <div><strong>Password:</strong> <code>Admin@123</code></div>
+            </div>
+            <button type="button" class="btn btn-outline btn-sm" id="fillDemoAdminBtn">Fill Demo Credentials</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PORTAL 1: HOSPITAL STAFF DASHBOARD ==================== -->
+    <section id="view-portal-hospital" class="view">
+      <div class="container page-shell">
+        <div class="page-header">
+          <div>
+            <span class="module-tag">Authenticated Hospital Staff Portal</span>
+            <h2 id="hospPortalTitle">Hospital Staff Dashboard</h2>
+            <p id="hospPortalSubtitle">Manage your hospital profile, daily waste segregation logs, pickup requests, and live consignment tracking.</p>
+          </div>
+          <div class="page-actions">
+            <button type="button" class="btn btn-outline" id="hospPortalRefreshBtn">↻ Sync Data</button>
+            <button type="button" class="btn btn-danger" data-logout-btn>Logout</button>
+          </div>
+        </div>
+
+        <div class="portal-tabs" id="hospPortalTabs">
+          <button type="button" class="portal-tab active" data-ptab="hosp-profile">1. Hospital Profile</button>
+          <button type="button" class="portal-tab" data-ptab="hosp-segregation">2. Waste Segregation</button>
+          <button type="button" class="portal-tab" data-ptab="hosp-request">3. Collection Request</button>
+          <button type="button" class="portal-tab" data-ptab="hosp-tracking">4. Waste Tracking</button>
+          <button type="button" class="portal-tab" data-ptab="hosp-history">5. Collection History</button>
+        </div>
+
+        <!-- Tab 1: Hospital Profile -->
+        <div class="portal-panel active" id="ptab-hosp-profile">
+          <div class="two-col-layout">
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h3>Hospital Details</h3>
+                  <p class="card-sub">Verified clinical establishment identity</p>
+                </div>
+                <span class="pill pill-green" id="hpApprovalBadge">Approved</span>
+              </div>
+              <div class="profile-kv-grid" id="hpDetailsGrid"></div>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h3>Update Contact Information</h3>
+                  <p class="card-sub">Changes save permanently to the database</p>
+                </div>
+              </div>
+              <form id="hpProfileForm" novalidate>
+                <div class="form-grid">
+                  <div class="form-group">
+                    <label for="hpContactPerson">Contact Person <span class="req">*</span></label>
+                    <input type="text" id="hpContactPerson" required />
+                  </div>
+                  <div class="form-group">
+                    <label for="hpPhone">Phone Number <span class="req">*</span></label>
+                    <input type="tel" id="hpPhone" required />
+                  </div>
+                  <div class="form-group full">
+                    <label for="hpEmail">Email Address <span class="req">*</span></label>
+                    <input type="email" id="hpEmail" required />
+                  </div>
+                  <div class="form-group full">
+                    <label for="hpAddress">Hospital Address <span class="req">*</span></label>
+                    <textarea id="hpAddress" rows="2" required></textarea>
+                  </div>
+                </div>
+                <div class="form-actions">
+                  <button type="submit" class="btn btn-primary">Update Contact Information</button>
+                </div>
+              </form>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tab 2: Waste Segregation -->
+        <div class="portal-panel" id="ptab-hosp-segregation">
+          <div class="two-col-layout">
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h3>Log Segregated Waste Record</h3>
+                  <p class="card-sub">Record daily BMW generation by color category</p>
+                </div>
+              </div>
+              <form id="hpWasteForm" novalidate>
+                <div class="form-grid">
+                  <div class="form-group full">
+                    <label for="hpWasteCat">Waste Category <span class="req">*</span></label>
+                    <select id="hpWasteCat" required>
+                      <option value="">Select Category</option>
+                      <option value="Yellow">Yellow (Infectious / Anatomical)</option>
+                      <option value="Red">Red (Contaminated Recyclables)</option>
+                      <option value="White (Translucent)">White (Translucent) (Sharps)</option>
+                      <option value="Blue">Blue (Glassware &amp; Implants)</option>
+                    </select>
+                  </div>
+                  <div class="form-group">
+                    <label for="hpWasteQty">Waste Quantity (kg) <span class="req">*</span></label>
+                    <input type="number" id="hpWasteQty" step="0.1" min="0.1" placeholder="e.g., 18.5" required />
+                  </div>
+                  <div class="form-group">
+                    <label for="hpWasteDate">Waste Generation Date <span class="req">*</span></label>
+                    <input type="date" id="hpWasteDate" required />
+                  </div>
+                  <div class="form-group full">
+                    <label for="hpWasteNotes">Segregation / Ward Notes</label>
+                    <textarea id="hpWasteNotes" rows="2" placeholder="Ward name, bag count, barcode reference..."></textarea>
+                  </div>
+                </div>
+                <div class="form-actions">
+                  <button type="submit" class="btn btn-secondary">Submit Waste Record</button>
+                </div>
+              </form>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h3>Hospital Waste Segregation Log</h3>
+                  <p class="card-sub">Recorded batches stored in the database</p>
+                </div>
+              </div>
+              <div class="table-wrap">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th>Record ID</th>
+                      <th>Category</th>
+                      <th>Quantity</th>
+                      <th>Generation Date</th>
+                      <th>Notes</th>
+                    </tr>
+                  </thead>
+                  <tbody id="hpWasteTableBody"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tab 3: Collection Request -->
+        <div class="portal-panel" id="ptab-hosp-request">
+          <div class="two-col-layout">
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h3>Create New Waste Collection Request</h3>
+                  <p class="card-sub">Automatically creates a traceable Request &amp; Tracking ID</p>
+                </div>
+              </div>
+              <form id="hpRequestForm" novalidate>
+                <div class="form-grid">
+                  <div class="form-group">
+                    <label for="hpReqCat">Waste Category <span class="req">*</span></label>
+                    <select id="hpReqCat" required>
+                      <option value="">Select Category</option>
+                      <option value="Yellow">Yellow (Infectious / Anatomical)</option>
+                      <option value="Red">Red (Contaminated Recyclables)</option>
+                      <option value="White (Translucent)">White (Translucent) (Sharps)</option>
+                      <option value="Blue">Blue (Glassware &amp; Implants)</option>
+                    </select>
+                  </div>
+                  <div class="form-group">
+                    <label for="hpReqQty">Waste Quantity (kg) <span class="req">*</span></label>
+                    <input type="number" id="hpReqQty" step="0.1" min="0.5" placeholder="e.g., 42.0" required />
+                  </div>
+                  <div class="form-group full">
+                    <label for="hpReqLocation">Pickup Location <span class="req">*</span></label>
+                    <textarea id="hpReqLocation" rows="2" placeholder="Hospital Gate / Bio-Waste Storage Bay" required></textarea>
+                  </div>
+                  <div class="form-group">
+                    <label for="hpReqDate">Pickup Date <span class="req">*</span></label>
+                    <input type="date" id="hpReqDate" required />
+                  </div>
+                  <div class="form-group">
+                    <label for="hpReqNotes">Additional Instructions</label>
+                    <input type="text" id="hpReqNotes" placeholder="Optional handling instructions" />
+                  </div>
+                </div>
+                <div class="form-actions">
+                  <button type="submit" class="btn btn-primary">Submit Collection Request</button>
+                </div>
+              </form>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h3>Recent Requests Status</h3>
+                  <p class="card-sub">Live synchronization with Admin &amp; Collection Staff</p>
+                </div>
+              </div>
+              <div id="hpRecentReqList" class="requests-cards-list"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tab 4: Waste Tracking -->
+        <div class="portal-panel" id="ptab-hosp-tracking">
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h3>Live Consignment Tracking</h3>
+                <p class="card-sub">Unique tracking IDs, assigned vehicle details, and movement timeline</p>
+              </div>
+            </div>
+            <div id="hpTrackingMount" class="requests-cards-list"></div>
+          </div>
+        </div>
+
+        <!-- Tab 5: Collection History -->
+        <div class="portal-panel" id="ptab-hosp-history">
+          <div class="card">
+            <div class="card-header wrap-header">
+              <div>
+                <h3>Collection History</h3>
+                <p class="card-sub">Filter between all, pending, and completed biomedical waste collections</p>
+              </div>
+              <div class="tab-pills" id="hpHistoryFilters">
+                <button type="button" class="tab-pill active" data-hfilter="all">All</button>
+                <button type="button" class="tab-pill" data-hfilter="pending">Pending</button>
+                <button type="button" class="tab-pill" data-hfilter="completed">Completed</button>
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Request ID</th>
+                    <th>Category &amp; Qty</th>
+                    <th>Pickup Date &amp; Location</th>
+                    <th>Approval</th>
+                    <th>Vehicle</th>
+                    <th>Status</th>
+                  </tr>
+                </thead>
+                <tbody id="hpHistoryTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PORTAL 2: COLLECTION STAFF DASHBOARD ==================== -->
+    <section id="view-portal-staff" class="view">
+      <div class="container page-shell">
+        <div class="page-header">
+          <div>
+            <span class="module-tag">Authenticated Collection Staff Portal</span>
+            <h2 id="staffPortalTitle">Collection Staff Dashboard</h2>
+            <p id="staffPortalSubtitle">Manage assigned hospital pickups, transit status updates, live GPS coordinates, and treatment facility delivery proofs.</p>
+          </div>
+          <div class="page-actions">
+            <button type="button" class="btn btn-outline" id="staffPortalRefreshBtn">↻ Sync Assignments</button>
+            <button type="button" class="btn btn-danger" data-logout-btn>Logout</button>
+          </div>
+        </div>
+
+        <div class="portal-tabs" id="staffPortalTabs">
+          <button type="button" class="portal-tab active" data-ptab="stf-assigned">1. Assigned Requests &amp; Management</button>
+          <button type="button" class="portal-tab" data-ptab="stf-vehicle">2. Vehicle &amp; Schedule</button>
+          <button type="button" class="portal-tab" data-ptab="stf-gps">3. GPS Tracking</button>
+          <button type="button" class="portal-tab" data-ptab="stf-delivery">4. Delivery Confirmation</button>
+        </div>
+
+        <!-- Tab 1: Assigned Collection Requests & Management -->
+        <div class="portal-panel active" id="ptab-stf-assigned">
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h3>Assigned Collection Requests</h3>
+                <p class="card-sub">Accept admin-assigned pickups and update status to Collection Assigned, Picked Up, or In Transit</p>
+              </div>
+            </div>
+            <div id="stfRequestsMount" class="requests-cards-list"></div>
+          </div>
+        </div>
+
+        <!-- Tab 2: Vehicle Information -->
+        <div class="portal-panel" id="ptab-stf-vehicle">
+          <div class="two-col-layout">
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h3>Assigned Vehicle &amp; Driver Profile</h3>
+                  <p class="card-sub">Bio-waste collection fleet unit details</p>
+                </div>
+              </div>
+              <div id="stfVehicleCard" class="profile-kv-grid"></div>
+            </div>
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h3>Assigned Hospitals &amp; Pickup Schedule</h3>
+                  <p class="card-sub">Upcoming &amp; active hospital stops</p>
+                </div>
+              </div>
+              <div class="table-wrap">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th>Request ID</th>
+                      <th>Hospital &amp; Address</th>
+                      <th>Schedule Date</th>
+                      <th>Category / Qty</th>
+                      <th>Status</th>
+                    </tr>
+                  </thead>
+                  <tbody id="stfScheduleBody"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tab 3: GPS Tracking -->
+        <div class="portal-panel" id="ptab-stf-gps">
+          <div class="two-col-layout">
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h3>Real-Time GPS Tracking</h3>
+                  <p class="card-sub">Continuous HTML5 Geolocation monitoring via <code>watchPosition()</code> over HTTPS</p>
+                </div>
+                <span class="status-pill st-awaiting" id="stfGpsLiveBadge">Standby</span>
+              </div>
+
+              <div class="gps-secure-notice" id="stfGpsSecureNotice" hidden></div>
+              <div class="auth-error-banner" id="stfGpsErrorBox" hidden style="margin-bottom:14px;"></div>
+
+              <div class="form-grid" style="margin-bottom:14px;">
+                <div class="form-group full">
+                  <label for="stfGpsRequestSelect">Active Consignment to Update</label>
+                  <select id="stfGpsRequestSelect"></select>
+                </div>
+                <div class="form-group full">
+                  <label for="stfGpsLabel">Route Checkpoint Note (Optional)</label>
+                  <input type="text" id="stfGpsLabel" placeholder="e.g., En route to CBWTF treatment plant" />
+                </div>
+              </div>
+
+              <div class="gps-control-actions">
+                <button type="button" class="btn btn-secondary" id="stfStartGpsBtn">▶ Start Tracking</button>
+                <button type="button" class="btn btn-danger" id="stfStopGpsBtn" disabled>■ Stop Tracking</button>
+              </div>
+
+              <div class="profile-kv-grid" style="margin-top:16px;">
+                <div class="kv-box">
+                  <span>Tracking Status</span>
+                  <strong id="stfGpsWatchStatus">Not Tracking</strong>
+                </div>
+                <div class="kv-box">
+                  <span>Location Accuracy</span>
+                  <strong id="stfGpsAccuracyDisplay">--</strong>
+                </div>
+                <div class="kv-box full">
+                  <span>Current GPS Coordinates</span>
+                  <strong id="stfGpsCoordsDisplay">Awaiting device GPS lock...</strong>
+                </div>
+                <div class="kv-box">
+                  <span>Last Updated Time</span>
+                  <strong id="stfGpsUpdatedDisplay">--</strong>
+                </div>
+                <div class="kv-box">
+                  <span>Speed / Movement</span>
+                  <strong id="stfGpsSpeedDisplay">--</strong>
+                </div>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-header wrap-header">
+                <div>
+                  <h3>Live Vehicle Location Map</h3>
+                  <p class="card-sub" id="stfMapCaption">Click Start Tracking to stream real-time coordinates</p>
+                </div>
+                <div class="map-controls">
+                  <button type="button" class="btn btn-xs btn-outline" id="stfMapModeBtn">Google Map View</button>
+                  <a id="stfGoogleMapsLink" class="btn btn-xs btn-ghost" href="https://www.google.com/maps" target="_blank" rel="noopener noreferrer">Open in Google Maps ↗</a>
+                </div>
+              </div>
+              <div id="stfMapMount" class="interactive-map-container"></div>
+              <div class="map-footer-bar">
+                <span id="stfMapFooterCoords">GPS: Waiting for live signal</span>
+                <span class="map-legend">
+                  <i class="dot-origin"></i> Hospital
+                  <i class="dot-vehicle"></i> Live Vehicle
+                  <i class="dot-dest"></i> Treatment Facility
+                </span>
+              </div>
+              <div style="margin-top:14px;">
+                <h4 style="font-size:0.86rem;color:var(--blue-900);margin-bottom:8px;">Recent Live GPS Fix Log</h4>
+                <div id="stfGpsHistoryList" class="gps-history-list"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tab 4: Delivery Confirmation -->
+        <div class="portal-panel" id="ptab-stf-delivery">
+          <div class="two-col-layout">
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h3>Confirm Delivery to Treatment Facility</h3>
+                  <p class="card-sub">Upload delivery receipt/proof and submit completion details</p>
+                </div>
+              </div>
+              <form id="stfDeliveryForm" novalidate>
+                <div class="form-grid">
+                  <div class="form-group full">
+                    <label for="stfDelivReqSelect">Collection Request <span class="req">*</span></label>
+                    <select id="stfDelivReqSelect" required></select>
+                  </div>
+                  <div class="form-group full">
+                    <label for="stfDelivFacilitySelect">Authorized Treatment Facility (CBWTF) <span class="req">*</span></label>
+                    <select id="stfDelivFacilitySelect" required></select>
+                  </div>
+                  <div class="form-group full">
+                    <label for="stfDelivProofFile">Upload Delivery Proof (Image / PDF / Receipt) <span class="req">*</span></label>
+                    <input type="file" id="stfDelivProofFile" accept="image/*,.pdf,.txt,.png,.jpg,.jpeg" required />
+                  </div>
+                  <div class="form-group full">
+                    <label for="stfDelivNotes">Delivery &amp; Weighbridge Notes</label>
+                    <textarea id="stfDelivNotes" rows="2" placeholder="Weighbridge ticket #, bag count verified at receiving dock..."></textarea>
+                  </div>
+                </div>
+                <div class="form-actions">
+                  <button type="submit" class="btn btn-primary">Confirm Delivery &amp; Submit Proof</button>
+                </div>
+              </form>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h3>Delivered &amp; In-Progress Manifests</h3>
+                  <p class="card-sub">Synchronized with Treatment Facility &amp; Admin oversight</p>
+                </div>
+              </div>
+              <div id="stfDeliveredList" class="requests-cards-list"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PORTAL 3: SYSTEM ADMIN DASHBOARD ==================== -->
+    <section id="view-portal-admin" class="view">
+      <div class="container page-shell">
+        <div class="page-header">
+          <div>
+            <span class="module-tag">Authenticated System Administrator Console</span>
+            <h2 id="adminPortalTitle">System Admin Dashboard</h2>
+            <p id="adminPortalSubtitle">Complete operational oversight across hospitals, collection staff, waste records, dispatch assignments, vehicles, and treatment facilities.</p>
+          </div>
+          <div class="page-actions">
+            <button type="button" class="btn btn-outline" id="adminPortalRefreshBtn">↻ Refresh Console</button>
+            <button type="button" class="btn btn-danger" data-logout-btn>Logout</button>
+          </div>
+        </div>
+
+        <div class="portal-tabs" id="adminPortalTabs">
+          <button type="button" class="portal-tab active" data-ptab="adm-analytics">1. Analytics &amp; Reports</button>
+          <button type="button" class="portal-tab" data-ptab="adm-hospitals">2. Hospital Management</button>
+          <button type="button" class="portal-tab" data-ptab="adm-requests">3. Collection Requests</button>
+          <button type="button" class="portal-tab" data-ptab="adm-staff">4. Collection Staff</button>
+          <button type="button" class="portal-tab" data-ptab="adm-vehicles">5. Vehicle Management</button>
+          <button type="button" class="portal-tab" data-ptab="adm-waste">6. Waste Records</button>
+          <button type="button" class="portal-tab" data-ptab="adm-facilities">7. Treatment Facilities</button>
+        </div>
+
+        <!-- Tab 1: Analytics & Reports -->
+        <div class="portal-panel active" id="ptab-adm-analytics">
+          <div class="kpi-grid" id="admKpiGrid"></div>
+          <div class="dashboard-charts-grid">
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h3>Category-Wise Waste Statistics</h3>
+                  <p class="card-sub">Live kg breakdown across Yellow, Red, White, Blue</p>
+                </div>
+              </div>
+              <div id="admDonutMount"></div>
+            </div>
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h3>Monthly Collection Reports</h3>
+                  <p class="card-sub">Aggregated manifests &amp; completion metrics</p>
+                </div>
+                <button type="button" class="btn btn-xs btn-outline" id="admExportCsvBtn">⬇ Export CSV</button>
+              </div>
+              <div class="table-wrap">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th>Month</th>
+                      <th>Manifests</th>
+                      <th>Total Waste (kg)</th>
+                      <th>Completed</th>
+                    </tr>
+                  </thead>
+                  <tbody id="admMonthlyReportBody"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tab 2: Hospital Management -->
+        <div class="portal-panel" id="ptab-adm-hospitals">
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h3>Registered Hospitals &amp; Approvals</h3>
+                <p class="card-sub">Approve/reject new hospital registrations or edit/delete existing facilities</p>
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Hospital ID</th>
+                    <th>Name &amp; Reg No.</th>
+                    <th>Location</th>
+                    <th>Contact</th>
+                    <th>Approval Status</th>
+                    <th>Admin Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="admHospitalsBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tab 3: Collection Request Management -->
+        <div class="portal-panel" id="ptab-adm-requests">
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h3>Collection Request Management</h3>
+                <p class="card-sub">Approve or reject requests, and assign both Collection Vehicle and Collection Staff</p>
+              </div>
+            </div>
+            <div id="admRequestsMount" class="requests-cards-list"></div>
+          </div>
+        </div>
+
+        <!-- Tab 4: Collection Staff Management -->
+        <div class="portal-panel" id="ptab-adm-staff">
+          <div class="two-col-layout">
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h3>Add Collection Staff Account</h3>
+                  <p class="card-sub">Creates authenticated credentials for Collection Staff Portal</p>
+                </div>
+              </div>
+              <form id="admAddStaffForm" novalidate>
+                <div class="form-grid">
+                  <div class="form-group full">
+                    <label for="admStaffName">Full Name <span class="req">*</span></label>
+                    <input type="text" id="admStaffName" placeholder="e.g., Vikram Singh" required />
+                  </div>
+                  <div class="form-group">
+                    <label for="admStaffEmail">Email Address <span class="req">*</span></label>
+                    <input type="email" id="admStaffEmail" placeholder="vikram.staff@biowaste.in" required />
+                  </div>
+                  <div class="form-group">
+                    <label for="admStaffPhone">Phone Number <span class="req">*</span></label>
+                    <input type="tel" id="admStaffPhone" placeholder="+91-9811223344" required />
+                  </div>
+                  <div class="form-group">
+                    <label for="admStaffLicense">Driving License No. <span class="req">*</span></label>
+                    <input type="text" id="admStaffLicense" placeholder="DL-042021009911" required />
+                  </div>
+                  <div class="form-group">
+                    <label for="admStaffVehicle">Assigned Vehicle</label>
+                    <select id="admStaffVehicle"></select>
+                  </div>
+                  <div class="form-group full">
+                    <label for="admStaffPassword">Portal Password <span class="req">*</span></label>
+                    <input type="password" id="admStaffPassword" placeholder="Minimum 6 characters" minlength="6" required />
+                  </div>
+                </div>
+                <div class="form-actions">
+                  <button type="submit" class="btn btn-primary">Create Staff Account</button>
+                </div>
+              </form>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h3>Authorized Collection Staff</h3>
+                  <p class="card-sub">Active fleet operators &amp; credentials</p>
+                </div>
+              </div>
+              <div class="table-wrap">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th>Staff ID</th>
+                      <th>Name &amp; License</th>
+                      <th>Contact</th>
+                      <th>Vehicle</th>
+                      <th>Action</th>
+                    </tr>
+                  </thead>
+                  <tbody id="admStaffBody"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tab 5: Vehicle Management -->
+        <div class="portal-panel" id="ptab-adm-vehicles">
+          <div class="two-col-layout">
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h3>Add Collection Vehicle</h3>
+                  <p class="card-sub">Register a GPS-enabled bio-waste transport unit</p>
+                </div>
+              </div>
+              <form id="admAddVehicleForm" novalidate>
+                <div class="form-grid">
+                  <div class="form-group">
+                    <label for="admVehReg">Registration No. <span class="req">*</span></label>
+                    <input type="text" id="admVehReg" placeholder="DL-01-BM-9920" required />
+                  </div>
+                  <div class="form-group">
+                    <label for="admVehCap">Capacity (kg) <span class="req">*</span></label>
+                    <input type="number" id="admVehCap" value="600" min="100" required />
+                  </div>
+                  <div class="form-group">
+                    <label for="admVehDriver">Driver Name <span class="req">*</span></label>
+                    <input type="text" id="admVehDriver" placeholder="Driver Full Name" required />
+                  </div>
+                  <div class="form-group">
+                    <label for="admVehPhone">Driver Phone <span class="req">*</span></label>
+                    <input type="tel" id="admVehPhone" placeholder="+91-9811009988" required />
+                  </div>
+                  <div class="form-group">
+                    <label for="admVehLicense">Driver License <span class="req">*</span></label>
+                    <input type="text" id="admVehLicense" placeholder="DL-042020001122" required />
+                  </div>
+                  <div class="form-group">
+                    <label for="admVehStaff">Link Staff Account</label>
+                    <select id="admVehStaff"></select>
+                  </div>
+                  <div class="form-group full">
+                    <label for="admVehSchedule">Pickup Schedule Window</label>
+                    <input type="text" id="admVehSchedule" value="08:00 AM - 06:00 PM Daily" />
+                  </div>
+                </div>
+                <div class="form-actions">
+                  <button type="submit" class="btn btn-secondary">Add Vehicle to Fleet</button>
+                </div>
+              </form>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h3>Fleet Vehicles</h3>
+                  <p class="card-sub">Available &amp; active vehicles ready for dispatch</p>
+                </div>
+              </div>
+              <div class="table-wrap">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th>Vehicle ID</th>
+                      <th>Reg No. &amp; Capacity</th>
+                      <th>Driver &amp; Staff</th>
+                      <th>Schedule</th>
+                      <th>Status</th>
+                    </tr>
+                  </thead>
+                  <tbody id="admVehiclesBody"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tab 6: Waste Management -->
+        <div class="portal-panel" id="ptab-adm-waste">
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h3>Hospital Waste Segregation &amp; Generation Records</h3>
+                <p class="card-sub">All category-wise segregation batches submitted by hospitals</p>
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Record ID</th>
+                    <th>Hospital</th>
+                    <th>Category</th>
+                    <th>Quantity (kg)</th>
+                    <th>Generation Date</th>
+                    <th>Notes</th>
+                  </tr>
+                </thead>
+                <tbody id="admWasteRecordsBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tab 7: Treatment Facility Management -->
+        <div class="portal-panel" id="ptab-adm-facilities">
+          <div class="two-col-layout">
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h3>Add Authorized Treatment Facility (CBWTF)</h3>
+                  <p class="card-sub">Register CPCB/SPCB authorized disposal plants</p>
+                </div>
+              </div>
+              <form id="admAddFacilityForm" novalidate>
+                <div class="form-grid">
+                  <div class="form-group full">
+                    <label for="admFacName">Facility Name <span class="req">*</span></label>
+                    <input type="text" id="admFacName" placeholder="e.g., GreenCare Bio-Medical CBWTF" required />
+                  </div>
+                  <div class="form-group full">
+                    <label for="admFacAddr">Address <span class="req">*</span></label>
+                    <input type="text" id="admFacAddr" placeholder="Industrial Estate / Plot No." required />
+                  </div>
+                  <div class="form-group">
+                    <label for="admFacCity">City <span class="req">*</span></label>
+                    <input type="text" id="admFacCity" required />
+                  </div>
+                  <div class="form-group">
+                    <label for="admFacState">State <span class="req">*</span></label>
+                    <input type="text" id="admFacState" required />
+                  </div>
+                  <div class="form-group">
+                    <label for="admFacContact">Contact Person <span class="req">*</span></label>
+                    <input type="text" id="admFacContact" required />
+                  </div>
+                  <div class="form-group">
+                    <label for="admFacPhone">Phone <span class="req">*</span></label>
+                    <input type="tel" id="admFacPhone" required />
+                  </div>
+                  <div class="form-group full">
+                    <label for="admFacAuth">SPCB / CPCB Authorization No. <span class="req">*</span></label>
+                    <input type="text" id="admFacAuth" placeholder="CPCB/HR/CBWTF/2026/08" required />
+                  </div>
+                </div>
+                <div class="form-actions">
+                  <button type="submit" class="btn btn-primary">Register Treatment Facility</button>
+                </div>
+              </form>
+            </div>
+
+            <div style="display:grid;gap:20px;">
+              <div class="card">
+                <div class="card-header">
+                  <div>
+                    <h3>Authorized Treatment Facilities</h3>
+                    <p class="card-sub">Connected CBWTF network</p>
+                  </div>
+                </div>
+                <div class="table-wrap">
+                  <table class="data-table">
+                    <thead>
+                      <tr>
+                        <th>Facility ID</th>
+                        <th>Name &amp; Auth No.</th>
+                        <th>Location</th>
+                        <th>Contact</th>
+                      </tr>
+                    </thead>
+                    <tbody id="admFacilitiesBody"></tbody>
+                  </table>
+                </div>
+              </div>
+
+              <div class="card">
+                <div class="card-header">
+                  <div>
+                    <h3>Received Waste &amp; Treatment Completion</h3>
+                    <p class="card-sub">Confirm final sterilization &amp; disposal completion for facility-received shipments</p>
+                  </div>
+                </div>
+                <div id="admFacilityOversightList" class="requests-cards-list"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong>Smart Medical Waste Segregation and Management System</strong>
+        <p>Safe, traceable, and compliant biomedical waste management across hospitals, transit fleets, and treatment facilities.</p>
+      </div>
+      <div class="footer-meta">
+        <span>Aligned with Indian BMW Rules 2016</span>
+        <span>·</span>
+        <span>SQLite Persistent Registry</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== MODALS ==================== -->
+  <!-- Edit Hospital Modal (Admin Only) -->
+  <div class="modal-backdrop" id="editHospitalModal" hidden>
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3>Edit Hospital Record</h3>
+        <button type="button" class="modal-close" data-close-modal="editHospitalModal">&times;</button>
+      </div>
+      <form id="editHospitalForm" novalidate>
+        <input type="hidden" id="editHospId" />
+        <div class="form-grid">
+          <div class="form-group full">
+            <label for="editHospName">Hospital Name <span class="req">*</span></label>
+            <input type="text" id="editHospName" required />
+          </div>
+          <div class="form-group full">
+            <label for="editHospAddress">Address <span class="req">*</span></label>
+            <textarea id="editHospAddress" rows="2" required></textarea>
+          </div>
+          <div class="form-group">
+            <label for="editHospCity">City <span class="req">*</span></label>
+            <input type="text" id="editHospCity" required />
+          </div>
+          <div class="form-group">
+            <label for="editHospState">State <span class="req">*</span></label>
+            <input type="text" id="editHospState" required />
+          </div>
+          <div class="form-group">
+            <label for="editHospContact">Contact Person <span class="req">*</span></label>
+            <input type="text" id="editHospContact" required />
+          </div>
+          <div class="form-group">
+            <label for="editHospPhone">Phone <span class="req">*</span></label>
+            <input type="tel" id="editHospPhone" required />
+          </div>
+          <div class="form-group">
+            <label for="editHospEmail">Email <span class="req">*</span></label>
+            <input type="email" id="editHospEmail" required />
+          </div>
+          <div class="form-group">
+            <label for="editHospRegNo">Registration Number <span class="req">*</span></label>
+            <input type="text" id="editHospRegNo" required />
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-ghost" data-close-modal="editHospitalModal">Cancel</button>
+          <button type="submit" class="btn btn-primary">Save Changes</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Assign Vehicle Modal (Admin Only) -->
+  <div class="modal-backdrop" id="assignVehicleModal" hidden>
+    <div class="modal-card modal-sm">
+      <div class="modal-header">
+        <h3>Assign Collection Vehicle</h3>
+        <button type="button" class="modal-close" data-close-modal="assignVehicleModal">&times;</button>
+      </div>
+      <form id="assignVehicleForm">
+        <input type="hidden" id="assignReqId" />
+        <p class="modal-sub" id="assignReqSummary"></p>
+        <div class="form-group">
+          <label for="assignVehicleSelect">Select Authorized BMW Vehicle</label>
+          <select id="assignVehicleSelect" required></select>
+        </div>
+        <div class="form-group" style="margin-top: 12px;">
+          <label for="assignStaffSelect">Assign Collection Staff</label>
+          <select id="assignStaffSelect"></select>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-ghost" data-close-modal="assignVehicleModal">Cancel</button>
+          <button type="submit" class="btn btn-primary">Assign &amp; Dispatch</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Update Pickup Status Modal (Staff / Admin) -->
+  <div class="modal-backdrop" id="updateStatusModal" hidden>
+    <div class="modal-card modal-sm">
+      <div class="modal-header">
+        <h3>Update Pickup / Transit Status</h3>
+        <button type="button" class="modal-close" data-close-modal="updateStatusModal">&times;</button>
+      </div>
+      <form id="updateStatusForm">
+        <input type="hidden" id="statusReqId" />
+        <p class="modal-sub" id="statusReqSummary"></p>
+        <div class="form-group">
+          <label for="statusSelect">Next Waste Status</label>
+          <select id="statusSelect" required>
+            <option>Awaiting Collection</option>
+            <option>Collection Assigned</option>
+            <option>Picked Up</option>
+            <option>In Transit</option>
+            <option>Received at Treatment Facility</option>
+            <option>Treatment Completed</option>
+          </select>
+        </div>
+        <div class="form-group" style="margin-top: 12px;">
+          <label for="statusNote">GPS / Checkpoint Note (Optional)</label>
+          <input type="text" id="statusNote" placeholder="e.g., Passed Ring Road checkpoint, barcode verified" />
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-ghost" data-close-modal="updateStatusModal">Cancel</button>
+          <button type="submit" class="btn btn-secondary">Update Status</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Delete Confirmation Modal -->
+  <div class="modal-backdrop" id="deleteConfirmModal" hidden>
+    <div class="modal-card modal-sm">
+      <div class="modal-header">
+        <h3>Confirm Hospital Deletion</h3>
+        <button type="button" class="modal-close" data-close-modal="deleteConfirmModal">&times;</button>
+      </div>
+      <p class="modal-sub" id="deleteConfirmText"></p>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-ghost" data-close-modal="deleteConfirmModal">Cancel</button>
+        <button type="button" class="btn btn-danger" id="confirmDeleteBtn">Delete Record</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div id="toastContainer" class="toast-container" aria-live="polite"></div>
+
+  <script src="/illustrations.js"></script>
+  <script src="/app.js"></script>
+</body>
+</html>
