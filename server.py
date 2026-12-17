@@ -2055,7 +2055,7 @@ IP.1 = 127.0.0.1
 
 def run_server(port=8080, https_port=8443):
     init_db()
-    http_server = ThreadingHTTPServer(("127.0.0.1", port), BioWasteHandler)
+    http_server = ThreadingHTTPServer(("0.0.0.0", port), BioWasteHandler)
 
     cert_path, key_path = ensure_tls_cert()
     https_server = None
