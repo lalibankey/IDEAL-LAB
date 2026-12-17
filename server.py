@@ -2061,7 +2061,7 @@ def run_server(port=8080, https_port=8443):
     https_server = None
     if cert_path and key_path:
         try:
-            https_server = ThreadingHTTPServer(("127.0.0.1", https_port), BioWasteHandler)
+            https_server = ThreadingHTTPServer(("0.0.0.0", https_port), BioWasteHandler)
             ctx = ssl.SSLContext(ssl.PROTOCOL_TLS_SERVER)
             ctx.load_cert_chain(certfile=str(cert_path), keyfile=str(key_path))
             https_server.socket = ctx.wrap_socket(https_server.socket, server_side=True)
